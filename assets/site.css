@@ -401,3 +401,6 @@ body.home .wa-float{bottom:104px}
 .ftr a.brand{display:inline-flex}
 .dark .wrap>p,.dark p.aptp{color:#CFE4E6}
 .rating{flex-wrap:wrap}
+
+@media(max-width:1260px){.mnav,.hcta-d{display:none}.burger{display:flex}.tbar .tl{display:none}.tbar .wrap{justify-content:center}}
+body.home .wa-float{left:22px;right:auto;bottom:22px}@media(max-width:680px){body.home .wa-float{left:16px;bottom:92px}}
