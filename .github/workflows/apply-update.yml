@@ -1,0 +1,23 @@
+name: Apply website update zip
+on:
+  push:
+    paths:
+      - 'truederm-website-update*.zip'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip update into the site
+        run: |
+          for z in truederm-website-update*.zip; do
+            unzip -o "$z"
+            git rm -q "$z"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply website update (top bar, AIIMS highlight, treatment images, homepage animation)"
+          git push
