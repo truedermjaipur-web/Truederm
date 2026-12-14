@@ -408,3 +408,94 @@ body.home .wa-float{left:22px;right:auto;bottom:22px}@media(max-width:680px){bod
 .brand>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ftr a.brand{display:block;filter:brightness(0) invert(1)}
 @media(max-width:680px){.brand{width:172px;height:45px}}
+
+/* ---------- top bar v2: AIIMS tagline + phone + location ---------- */
+.tbar .wrap{justify-content:space-between!important;min-height:40px}
+.tbar .tl{display:block!important;font-size:14px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar .tl b{color:var(--yellow);font-weight:700}
+.tbar .tr{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tbar .tr a{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none}
+.tbar .tr a:hover{color:var(--yellow)}
+.tbar .tr svg{width:14px;height:14px;fill:var(--yellow);flex:none}
+.tbar .tr .sep{font-style:normal;opacity:.4}
+.tbar .tr span.h{display:inline}
+@media(max-width:960px){.tbar .tr .h{display:none!important}}
+@media(max-width:680px){
+  .tbar{font-size:12.5px}
+  .tbar .wrap{flex-direction:column;justify-content:center!important;gap:3px;padding:6px 0}
+  .tbar .tl{font-size:12.5px;text-align:center}
+  .tbar .tr{gap:8px}
+}
+/* top bar: full address */
+@media(max-width:1240px){.tbar .tr .h{display:none!important}}
+@media(max-width:860px){
+  .tbar .wrap{flex-direction:column;justify-content:center!important;gap:3px;padding:6px 0}
+  .tbar .tl{text-align:center}
+}
+@media(max-width:680px){.tbar .tr{flex-wrap:wrap;justify-content:center;row-gap:2px}.tbar .tr .sep{display:none}.tbar .tr a{white-space:normal;text-align:center}}
+
+/* Instagram treatment stills on treatment pages */
+.igsec{background:var(--tint)}
+.igsec .iggrid{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin-top:18px}
+.igsec .igshot{margin:0;max-width:400px;flex:1 1 300px}
+.igsec .igshot img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:var(--sh)}
+.igsec figcaption{margin-top:10px;font-size:15px;color:var(--muted);text-align:center}
+.igsec figcaption a{color:var(--teal);font-weight:600;text-decoration:none}
+/* top bar: AIIMS Delhi badge */
+.tbar .tl{font-size:15px;font-weight:500;color:#fff;overflow:visible}
+.tbar .tl b.aiims{display:inline-block;background:var(--yellow);color:var(--deep);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:13px;padding:3px 10px;border-radius:999px;margin-right:6px;box-shadow:0 0 0 2px rgba(255,211,56,.25)}
+@media(max-width:680px){.tbar .tl{font-size:13px}.tbar .tl b.aiims{font-size:11.5px;padding:2px 8px}}
+@media(max-width:680px){.tbar .tl{white-space:normal;line-height:1.5}}
+/* AIIMS Delhi highlight across the site */
+mark.aiims-hl{background:linear-gradient(180deg,transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%);color:inherit;font-weight:700;padding:0 .12em;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dark mark.aiims-hl,.band mark.aiims-hl,.fcta mark.aiims-hl,.ftr mark.aiims-hl,footer mark.aiims-hl{background:none;color:var(--yellow)}
+h1 mark.aiims-hl,h2 mark.aiims-hl,h3 mark.aiims-hl{font-weight:inherit}
+mark.aiims-hl{background:linear-gradient(180deg,transparent 36%,rgba(255,211,56,.9) 36%,rgba(255,211,56,.9) 96%,transparent 96%);padding:0 .18em}
+.dark mark.aiims-hl,.band mark.aiims-hl,.fcta mark.aiims-hl,.ftr mark.aiims-hl,footer mark.aiims-hl{background:none;color:var(--yellow);padding:0}
+/* top bar: timings always visible, wrap to a second line on smaller screens */
+.tbar .tr .h{display:inline!important}
+.tbar .tr{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
+@media(max-width:1500px){.tbar .tr .sep.h{display:none!important}.tbar .tr span.h{flex-basis:100%;text-align:right;font-size:13px;color:#D9EEF0}}
+@media(max-width:860px){.tbar .tr{justify-content:center}.tbar .tr span.h{text-align:center}}
+
+/* Home: treatments in action (auto-scrolling strip) */
+.tia{padding-bottom:56px;overflow:hidden}
+.tia .sh a{color:var(--teal)}
+.tia-track{overflow:hidden;margin-top:26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tia-belt{display:flex;gap:22px;width:max-content;animation:tiaScroll 45s linear infinite;padding:8px 0 14px}
+.tia-track:hover .tia-belt{animation-play-state:paused}
+.tia-card{flex:none;width:250px;text-decoration:none;color:var(--ink);display:block}
+.tia-img{display:block;height:320px;border-radius:18px;overflow:hidden;box-shadow:var(--sh);background:var(--tint)}
+.tia-img img{width:100%;height:100%;object-fit:cover;display:block;animation:tiaZoom 9s ease-in-out infinite alternate;transform-origin:center}
+.tia-card:nth-child(2n) .tia-img img{animation-delay:-4s}
+.tia-card:hover .tia-img img{animation-play-state:paused;transform:scale(1.08)}
+.tia-cap{display:block;margin-top:12px;font-weight:600;font-size:15px;text-align:center}
+.tia-cap::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yellow);margin-right:8px;vertical-align:middle;animation:tiaPulse 1.6s ease-in-out infinite}
+@keyframes tiaScroll{to{transform:translateX(calc(-50% - 11px))}}
+@keyframes tiaZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes tiaPulse{50%{opacity:.35;transform:scale(.7)}}
+@media(max-width:680px){.tia-card{width:190px}.tia-img{height:250px}.tia-belt{animation-duration:35s}}
+@media(prefers-reduced-motion:reduce){.tia-belt,.tia-img img,.tia-cap::before{animation:none}.tia-track{overflow-x:auto}}
+
+/* Home hero: treatments-in-action strip in the empty space above the photo */
+.hphoto{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:18px}
+.hphoto .arch{margin-top:auto}
+.hia{width:100%;min-width:0}
+.hia-t{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+.hia-t i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5484d;margin-right:8px;vertical-align:1px;animation:tiaPulse 1.4s ease-in-out infinite}
+.hia-track{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hia-belt{display:flex;gap:12px;width:max-content;animation:hiaScroll 32s linear infinite}
+.hia-track:hover .hia-belt{animation-play-state:paused}
+.hia-card{flex:none;width:118px;text-decoration:none;color:var(--ink)}
+.hia-card img{display:block;width:118px;height:148px;object-fit:cover;border-radius:14px;box-shadow:0 8px 20px -12px rgba(14,74,81,.45);transition:transform .3s}
+.hia-card:hover img{transform:translateY(-4px)}
+.hia-card span{display:block;margin-top:6px;font-size:12.5px;font-weight:600;text-align:center;white-space:nowrap}
+@keyframes hiaScroll{to{transform:translateX(calc(-50% - 6px))}}
+@media(max-width:1260px){.hia-card,.hia-card img{width:104px}.hia-card img{height:130px}}
+/* desktop: animation lives in the hero; the separate strip shows only on mobile/tablet */
+@media(min-width:861px){#in-action{display:none}}
+@media(max-width:860px){.hia{display:none}}
+@media(prefers-reduced-motion:reduce){.hia-belt{animation:none}.hia-track{overflow-x:auto}}
+.hhero .g>*{min-width:0}
+.hphoto .arch{margin-top:0}
+.hia{margin:auto 0}
