@@ -404,3 +404,7 @@ body.home .wa-float{bottom:104px}
 
 @media(max-width:1260px){.mnav,.hcta-d{display:none}.burger{display:flex}.tbar .tl{display:none}.tbar .wrap{justify-content:center}}
 body.home .wa-float{left:22px;right:auto;bottom:22px}@media(max-width:680px){body.home .wa-float{left:16px;bottom:92px}}
+.brand{display:block;width:220px;height:57px;padding:0;background:url(/images/logo-truederm.svg) no-repeat left center/contain}
+.brand>span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ftr a.brand{display:block;filter:brightness(0) invert(1)}
+@media(max-width:680px){.brand{width:172px;height:45px}}
