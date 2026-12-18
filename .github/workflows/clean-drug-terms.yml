@@ -1,0 +1,56 @@
+name: Remove restricted drug terms (Google Ads)
+on:
+  push:
+    paths:
+      - '.github/workflows/clean-drug-terms.yml'
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace terms
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          skip = {'botox-anti-ageing-jaipur.html', 'blog-botox-anti-ageing-facts.html',
+                  'skin-brightening-glutathione-jaipur.html', 'blog-glutathione-skin-brightening-facts.html'}
+          reps = [
+              (r'Botox\s*(&amp;|&)\s*Anti-[Aa]geing', r'Anti-Wrinkle \1 Anti-Ageing'),
+              (r'Glutathione\s+Skin\s+Brightening', 'Skin Brightening Therapy'),
+              (r'Skin\s+Brightening\s*\(Glutathione\)', 'Skin Brightening Therapy'),
+              (r'Botulinum\s+[Tt]oxin', 'anti-wrinkle treatment'),
+              (r'\bBOTOX\b', 'ANTI-WRINKLE'),
+              (r'\bBotox\b', 'Anti-Wrinkle Treatment'),
+              (r'\bbotox\b', 'anti-wrinkle treatment'),
+              (r'\bGLUTATHIONE\b', 'SKIN BRIGHTENING'),
+              (r'\bGlutathione\b', 'Skin Brightening Therapy'),
+              (r'\bglutathione\b', 'skin brightening therapy'),
+              (r'Skin Brightening\s+Skin Brightening Therapy', 'Skin Brightening Therapy'),
+              (r'(Skin Brightening Therapy|skin brightening therapy)\s+[Tt]herapy', r'\1'),
+              (r'(Anti-Wrinkle Treatment|anti-wrinkle treatment)\s+[Tt]reatments?', r'\1'),
+          ]
+          attr = re.compile(r'((?:href|src|srcset|action)\s*=\s*"[^"]*")')
+          n = 0
+          for f in glob.glob('**/*.html', recursive=True):
+              if f.split('/')[-1] in skip:
+                  continue
+              s = open(f, encoding='utf-8').read()
+              parts = attr.split(s)
+              for i in range(0, len(parts), 2):
+                  for a, b in reps:
+                      parts[i] = re.sub(a, b, parts[i])
+              t = ''.join(parts)
+              if t != s:
+                  open(f, 'w', encoding='utf-8').write(t)
+                  n += 1
+                  print('changed', f)
+          print('files changed:', n)
+          PY
+          git rm -q .github/workflows/clean-drug-terms.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace Botox/Glutathione wording for Google Ads policy"
+          git push
